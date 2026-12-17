@@ -16,6 +16,7 @@ export const ACRONYM_MAP = {
   'mh':     'mental health',
   'pd':     "parkinson's disease",
   'ms':     'multiple sclerosis',
+  'amd':    'age-related macular degeneration',
   // Technologies / methods
   'ai':     'artificial intelligence',
   'cr':     'cardiac rehabilitation',
@@ -33,6 +34,38 @@ export const ACRONYM_MAP = {
 }
 
 export const NICE_HTG = [
+  {
+    htgRef: 'HTG788',
+    title: 'CaRi‑Heart for predicting cardiac risk in adults with suspected coronary artery disease',
+    conditionArea: 'Cardiovascular',
+    subArea: 'coronary artery disease',
+    publishedDate: '2 December 2026',
+    url: 'https://www.nice.org.uk/guidance/htg788',
+  },
+  {
+    htgRef: 'HTG783',
+    title: 'Digital platforms to support preparation before and rehabilitation after primary elective hip or knee replacement surgery: early use assessment',
+    conditionArea: 'Musculoskeletal',
+    subArea: 'hip or knee replacement',
+    publishedDate: '13 October 2026',
+    url: 'https://www.nice.org.uk/guidance/htg783',
+  },
+  {
+    htgRef: 'HTG782',
+    title: 'Software with artificial intelligence (AI)-derived algorithms to help interpret electroencephalograms (EEGs) for suspected epilepsy: early-use assessment',
+    conditionArea: 'Neurological',
+    subArea: 'epilepsy',
+    publishedDate: '1 October 2026',
+    url: 'https://www.nice.org.uk/guidance/htg782',
+  },
+  {
+    htgRef: 'HTG781',
+    title: 'Digital technologies to support home monitoring of vision changes for people with advanced dry age-related macular degeneration: early-use assessment',
+    conditionArea: 'Ophthalmology',
+    subArea: 'age-related macular degeneration',
+    publishedDate: '17 September 2026',
+    url: 'https://www.nice.org.uk/guidance/htg781',
+  },
   {
     htgRef: 'HTG779',
     title: 'Artificial intelligence (AI)-assisted echocardiography analysis and reporting to support the diagnosis and monitoring of heart failure: early-use assessment',
