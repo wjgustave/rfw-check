@@ -164,7 +164,12 @@ For sources, include the actual URL for each document found. If no URL is availa
   const { stage, dimension, linkedEvidence } = req.body
 
   const knowledgeQuery = `${dimension.check} ${dimension.evidenceSources.join(' ')}`
-  const knowledgeMatches = await retrieveKnowledge(knowledgeQuery, [pathway.toLowerCase()])
+  // The client sends the HTG's condition terms (sub-area, condition area,
+  // acronyms) — the raw pathway is a full HTG title that never equals a tag.
+  const conditions = Array.isArray(req.body.conditions)
+    ? req.body.conditions.filter(c => typeof c === 'string').map(c => c.trim().toLowerCase()).filter(Boolean).slice(0, 20)
+    : []
+  const knowledgeMatches = await retrieveKnowledge(knowledgeQuery, conditions.length ? conditions : [pathway.toLowerCase()])
   const knowledgeBlock = buildKnowledgeBlock(knowledgeMatches)
 
   systemPrompt = STAGE_SYSTEM_PROMPT

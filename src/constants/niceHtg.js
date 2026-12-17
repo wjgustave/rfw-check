@@ -411,3 +411,35 @@ export function shortLabelForPathway(pathway) {
   if (entry?.subArea) return entry.subArea.charAt(0).toUpperCase() + entry.subArea.slice(1)
   return null
 }
+
+// Condition terms used to look up the internal knowledge base for an
+// assessment. Knowledge base documents are tagged with short condition names
+// (e.g. "cardiac rehabilitation", "cvd"), but the assessed pathway is usually a
+// full HTG title or reference, which never equals a tag. So expand the pathway
+// into the matched HTG entry's sub-area(s) and condition area, plus acronym
+// equivalents in both directions. The raw pathway text is kept too, so free
+// text such as "Cardiac Rehabilitation" still matches.
+export function knowledgeConditionsForPathway(pathway) {
+  if (!pathway) return []
+  const q = String(pathway).trim().toLowerCase()
+  if (!q) return []
+  const entry = NICE_HTG.find(e => e.title.toLowerCase() === q || e.htgRef.toLowerCase() === q.replace(/\s+/g, ''))
+
+  const terms = new Set([q])
+  if (entry) {
+    for (const part of String(entry.subArea ?? '').split(/[/;]/)) {
+      const t = part.trim().toLowerCase()
+      if (t) terms.add(t)
+    }
+    if (entry.conditionArea) terms.add(entry.conditionArea.trim().toLowerCase())
+  }
+
+  // Acronym equivalents: "copd" ↔ "chronic obstructive pulmonary disease"
+  for (const t of [...terms]) {
+    for (const [abbr, full] of Object.entries(ACRONYM_MAP)) {
+      if (t === abbr) terms.add(full)
+      if (t === full) terms.add(abbr)
+    }
+  }
+  return [...terms]
+}

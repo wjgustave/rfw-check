@@ -15,6 +15,7 @@ import { stageScore, normalizeScore } from './utils/scoring'
 import { addAuditEntry, getAuditEntries } from './utils/auditStorage'
 import { saveAssessment, saveInProgress, removeInProgress, removeSavedAssessment, generateId, setEditingId, getEditingId, clearEditingId } from './utils/assessmentStorage'
 import { getLinkedEvidence } from './utils/linkedEvidence'
+import { knowledgeConditionsForPathway } from './constants/niceHtg'
 import { hasLocalDataToMigrate } from './utils/migrateLocalStorage'
 
 const TOTAL_DIMENSIONS = STAGES.reduce((acc, s) => acc + s.dimensions.length, 0)
@@ -39,6 +40,7 @@ async function callAssessDimension(pathway, linkedEvidence, stage, dimension, si
       body: JSON.stringify({
         type: 'dimension',
         pathway,
+        conditions: knowledgeConditionsForPathway(pathway),
         linkedEvidence: linkedEvidence.length ? linkedEvidence : undefined,
         stage: { number: stage.number, name: stage.name, question: stage.question },
         dimension: {
